@@ -264,7 +264,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 w-full mx-auto">
+      <main key={activeTab} className="flex-1 min-w-0 w-full mx-auto animate-fade-in-up">
         {activeTab === 'dashboard' && (
           <DashboardView
             tests={tests}

@@ -82,6 +82,69 @@ input, textarea, p, span, h1, h2, h3, h4 {
   opacity: 0.85;
 }
 
+/* ── Entrance animations ── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scale-up {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes count-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 18px -4px var(--accent-glow); }
+  50%       { box-shadow: 0 0 32px -2px var(--accent-glow); }
+}
+@keyframes tab-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.18) translateY(-2px); }
+  65%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+
+.animate-fade-in      { animation: fade-in     0.25s ease-out both; }
+.animate-fade-in-up   { animation: fade-in-up  0.3s  cubic-bezier(0.2,0.8,0.2,1) both; }
+.animate-scale-up     { animation: scale-up    0.25s cubic-bezier(0.2,0.8,0.2,1) both; }
+.animate-slide-up     { animation: slide-up    0.35s cubic-bezier(0.2,0.8,0.2,1) both; }
+.animate-count-pop    { animation: count-pop   0.4s  cubic-bezier(0.2,0.8,0.2,1) both; }
+.animate-glow-pulse   { animation: glow-pulse  2.5s  ease-in-out infinite; }
+.animate-tab-pop      { animation: tab-pop     0.35s cubic-bezier(0.2,0.8,0.2,1) both; }
+
+/* Stagger helpers for list items */
+.stagger-1  { animation-delay: 50ms; }
+.stagger-2  { animation-delay: 100ms; }
+.stagger-3  { animation-delay: 150ms; }
+.stagger-4  { animation-delay: 200ms; }
+.stagger-5  { animation-delay: 250ms; }
+.stagger-6  { animation-delay: 300ms; }
+.stagger-7  { animation-delay: 350ms; }
+.stagger-8  { animation-delay: 400ms; }
+
+/* Skeleton shimmer loader */
+.skeleton {
+  background: linear-gradient(90deg, #27272a 25%, #3f3f46 50%, #27272a 75%);
+  background-size: 400% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
 /* Glassmorphism */
 .ios-glass {
   background: rgba(24, 24, 27, 0.75);

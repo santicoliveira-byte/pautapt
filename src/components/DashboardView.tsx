@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useCountUp } from '../utils/useCountUp';
 import { SchoolTest, SubjectCriteriaMap, UpcomingEvaluation } from '../types';
 import { triggerHaptic } from '../utils/haptics';
 import {
@@ -89,6 +90,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const successRate = totalTests > 0 ? (positiveTestsCount / totalTests) * 100 : 0;
   const liveSecondary = computeLiveSecondarySummary(tests, subjectCriteria);
   const [activeChartMode, setActiveChartMode] = useState<'year' | 'secondary'>('year');
+  const animatedYearAvg = useCountUp(totalTests > 0 ? overallAverage : 0, 800, 1);
+  const animatedSecAvg = useCountUp(liveSecondary.evaluatedCount > 0 ? liveSecondary.finalCFC : 0, 800, 2);
 
   return (
     <div className="max-w-4xl mx-auto pb-28 pt-2 px-3 sm:px-6 space-y-6 animate-fade-in">
@@ -102,7 +105,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           }}
           className={`cursor-pointer relative overflow-hidden rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900/90 to-zinc-950 p-3.5 sm:p-5 border shadow-ios-card flex flex-col justify-between ios-pressable transition-all ${
             activeChartMode === 'year'
-              ? 'border-blue-500/50 ring-2 ring-blue-500/30'
+              ? 'border-blue-500/50 ring-2 ring-blue-500/30 animate-glow-pulse'
               : 'border-white/10 hover:border-white/20'
           }`}
         >
@@ -124,7 +127,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3 sm:mb-4">
               <div className="flex items-baseline gap-1 sm:gap-2">
                 <span className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-                  {totalTests > 0 ? overallAverage.toFixed(1) : '--'}
+                  {totalTests > 0 ? animatedYearAvg : '--'}
                 </span>
                 <span className="text-xs sm:text-lg font-semibold text-zinc-500">/ 20</span>
               </div>
@@ -177,7 +180,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           }}
           className={`cursor-pointer group relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950/35 via-zinc-900/95 to-zinc-950 p-3.5 sm:p-5 border shadow-ios-card flex flex-col justify-between ios-pressable transition-all ${
             activeChartMode === 'secondary'
-              ? 'border-emerald-500/60 ring-2 ring-emerald-500/35'
+              ? 'border-emerald-500/60 ring-2 ring-emerald-500/35 animate-glow-pulse'
               : 'border-emerald-500/25 hover:border-emerald-500/50'
           }`}
         >
@@ -199,7 +202,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3 sm:mb-4">
               <div className="flex items-baseline gap-1 sm:gap-2">
                 <span className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-                  {liveSecondary.evaluatedCount > 0 ? liveSecondary.finalCFC.toFixed(2) : '--'}
+                  {liveSecondary.evaluatedCount > 0 ? animatedSecAvg : '--'}
                 </span>
                 <span className="text-xs sm:text-lg font-semibold text-zinc-500">/ 20</span>
               </div>
@@ -424,7 +427,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 gap-2.5">
-            {subjectsList.map((stat) => {
+            {subjectsList.map((stat, idx) => {
               const badge = getClassificationBadgeStyle(
                 stat.weightedAverage >= 17.5
                   ? 'excelente'
@@ -439,7 +442,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <div
                   key={stat.name}
                   onClick={() => onSelectSubject(stat.name)}
-                  className="p-3.5 rounded-2xl bg-zinc-900/80 backdrop-blur-md border border-white/5 hover:border-white/10 cursor-pointer flex items-center justify-between ios-pressable transition-all"
+                  className={`p-3.5 rounded-2xl bg-zinc-900/80 backdrop-blur-md border border-white/5 hover:border-white/10 cursor-pointer flex items-center justify-between ios-pressable transition-all animate-fade-in-up ${idx < 8 ? `stagger-${idx + 1}` : ''}`}
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -500,7 +503,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         ) : (
           <div className="space-y-2">
-            {tests.map((test) => {
+            {tests.map((test, idx) => {
               const badge = getClassificationBadgeStyle(test.classification);
               const formattedDate = new Date(test.date).toLocaleDateString('pt-PT', {
                 day: '2-digit',
@@ -519,7 +522,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <div
                   key={test.id}
                   onClick={() => onSelectTest(test)}
-                  className="p-3.5 rounded-2xl bg-zinc-900/80 backdrop-blur-md border border-white/5 hover:border-white/10 cursor-pointer flex items-center justify-between ios-pressable transition-all"
+                  className={`p-3.5 rounded-2xl bg-zinc-900/80 backdrop-blur-md border border-white/5 hover:border-white/10 cursor-pointer flex items-center justify-between ios-pressable transition-all animate-fade-in-up ${idx < 8 ? `stagger-${idx + 1}` : ''}`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div

@@ -101,8 +101,9 @@ export const TabBar: React.FC<TabBarProps> = ({ activeTab, onChangeTab, testsCou
             >
               <div className="relative">
                 <Icon
+                  key={tab.id === activeTab ? 'active' : 'idle'}
                   className={`w-5 h-5 transition-transform ${
-                    isActive ? 'scale-110 stroke-[2.2]' : 'stroke-[1.8]'
+                    isActive ? 'scale-110 stroke-[2.2] animate-tab-pop' : 'stroke-[1.8]'
                   }`}
                 />
                 {tab.badge !== undefined && (
